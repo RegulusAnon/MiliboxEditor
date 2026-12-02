@@ -1,5 +1,7 @@
 # Editor de Infobox Militar — Pantheon
 
+**Português** · [English](README.en.md) · [Español](README.es.md) · [Français](README.fr.md) · [Русский](README.ru.md)
+
 Editor visual de **infoboxes no estilo Wikipédia** (Vector 2022 ou clássico) dedicado a **organizações militares**:
 forças armadas nacionais, unidades (regimentos, divisões, brigadas, batalhões…), milícias, grupos paramilitares,
 insurgências/guerrilhas e grupos armados fictícios — atuais, históricos ou de ficção.
