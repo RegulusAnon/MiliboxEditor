@@ -62,30 +62,6 @@ O seletor de idioma na barra superior leva à pasta correspondente (`../en/`, `.
 
 ---
 
-## Publicar no GitHub Pages
-
-1. Crie um repositório no GitHub (ex.: `milbox-editor`).
-2. Envie **o conteúdo desta pasta** para a raiz do repositório (o `index.html` raiz deve ficar na raiz):
-   ```bash
-   cd milbox
-   git init
-   git add .
-   git commit -m "Editor de Infobox Militar"
-   git branch -M main
-   git remote add origin https://github.com/SEU-USUARIO/milbox-editor.git
-   git push -u origin main
-   ```
-   (Ou use **Add file → Upload files** no site do GitHub e arraste todos os arquivos e pastas.)
-3. No repositório: **Settings → Pages → Build and deployment → Source: “Deploy from a branch”**,
-   branch **`main`**, pasta **`/ (root)`** → **Save**.
-4. Em 1–2 minutos o site estará em `https://SEU-USUARIO.github.io/milbox-editor/`:
-   - `…/milbox-editor/` → redireciona para o idioma do navegador (padrão: português)
-   - `…/milbox-editor/pt/`, `/en/`, `/es/`, `/fr/`, `/ru/` → cada versão direto
-   - `…/milbox-editor/?stay` → mostra a página de escolha de idioma sem redirecionar
-
-Todos os caminhos são relativos, então funciona igualmente em `usuario.github.io/repositorio/`, em domínio próprio
-ou em qualquer hospedagem estática (Netlify, Cloudflare Pages, servidor próprio).
-
 ### Testar localmente
 Abra `pt/index.html` com dois cliques, ou sirva a pasta:
 ```bash
