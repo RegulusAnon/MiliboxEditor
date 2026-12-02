@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Military Infobox Editor — Pantheon</title>
+<meta name="description" content="Wikipedia-style infobox editor for military organizations · PT · EN · ES · FR · RU">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<style>
+  body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+       font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#eef1f5;color:#1d232b}
+  main{background:#fff;border:1px solid #d8dee6;border-radius:10px;padding:28px 34px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+  h1{font-size:20px;margin:12px 0 4px} p{color:#5d6875;margin:0 0 16px}
+  ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+  a{display:block;padding:8px 14px;border:1px solid #d8dee6;border-radius:6px;color:#1f3f8f;text-decoration:none;font-weight:600}
+  a:hover{background:#e6ecfa}
+  footer{position:fixed;bottom:0;left:0;right:0;text-align:center;font-size:12px;color:#5d6875;padding:8px;border-top:1px solid #d8dee6;background:#fff}
+</style>
+<script>
+  // Redirect to the best language for this browser (falls back to Portuguese).
+  (function () {
+    var supported = ["pt", "en", "es", "fr", "ru"];
+    var file = location.protocol === "file:" ? "index.html" : "";
+    var prefs = (navigator.languages || [navigator.language || "pt"]).map(function (l) { return String(l).slice(0, 2).toLowerCase(); });
+    var pick = "pt";
+    for (var i = 0; i < prefs.length; i++) { if (supported.indexOf(prefs[i]) >= 0) { pick = prefs[i]; break; } }
+    if (!/[?&]stay\b/.test(location.search)) location.replace(pick + "/" + file);
+  })();
+</script>
+</head>
+<body>
+<main>
+  <img src="assets/img/favicon.svg" width="44" height="50" alt="">
+  <h1>Military Infobox Editor</h1>
+  <p>Choose your language · Escolha o idioma · Elige el idioma · Choisissez la langue · Выберите язык</p>
+  <ul>
+    <li><a href="pt/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li>
+    <li><a href="en/" hreflang="en" lang="en">English</a></li>
+    <li><a href="es/" hreflang="es" lang="es">Español</a></li>
+    <li><a href="fr/" hreflang="fr" lang="fr">Français</a></li>
+    <li><a href="ru/" hreflang="ru" lang="ru">Русский</a></li>
+  </ul>
+</main>
+<footer>Powered by Pantheon Team</footer>
+</body>
+</html>
