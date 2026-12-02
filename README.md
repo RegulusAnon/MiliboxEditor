@@ -7,6 +7,14 @@ insurgências/guerrilhas e grupos armados fictícios — atuais, históricos ou 
 Roda **100% no navegador** (HTML + CSS + JavaScript puro, sem dependências, sem backend) e pode ser publicado
 diretamente no **GitHub Pages**. Funciona offline: dá até para abrir o `index.html` direto do disco (`file://`).
 
+### 🔗 Acesse online: **[regulusanon.github.io/MiliboxEditor](https://regulusanon.github.io/MiliboxEditor/)**
+
+Direto em cada idioma: [Português](https://regulusanon.github.io/MiliboxEditor/pt/) ·
+[English](https://regulusanon.github.io/MiliboxEditor/en/) ·
+[Español](https://regulusanon.github.io/MiliboxEditor/es/) ·
+[Français](https://regulusanon.github.io/MiliboxEditor/fr/) ·
+[Русский](https://regulusanon.github.io/MiliboxEditor/ru/)
+
 > Powered by Pantheon Team
 
 ---
