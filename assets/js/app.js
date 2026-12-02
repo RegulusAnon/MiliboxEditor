@@ -19,7 +19,7 @@
     tab: 'content', libTab: 'flags', libSel: null, flagQuery: '',
     target: null,                       // {rowId, itemId}: image slot waiting for a library pick
     lastField: null,                    // {id, start, end}: where library flags get inserted
-    zoom: 1, context: true, exportScale: 2, exportBg: 'transparent', dragId: null,
+    zoom: 1, context: true, showEmpty: false, exportScale: 2, exportBg: 'transparent', dragId: null,
     b: {                                // library builder settings
       flag: { pattern: 'h3', c1: '#1f3f8f', c2: '#ffffff', c3: '#b22222', charge: 'star', chargeColor: '#d4a017', chargeSize: 34, chargePos: 'center' },
       roundel: { rings: 3, c1: '#1f3f8f', c2: '#ffffff', c3: '#b22222', c4: '#d4a017', charge: 'none', chargeColor: '#ffffff' },
@@ -176,6 +176,7 @@
         h('div', { class: 'preview-bar' },
           h('strong', null, t('pv.title')),
           h('div', { class: 'pv-tools' },
+            h('label', { class: 'chk' }, h('input', { type: 'checkbox', id: 'chk-empty', checked: ui.showEmpty, onchange: (e) => { ui.showEmpty = e.target.checked; W.storage.setPref('showEmpty', ui.showEmpty); renderPreview(); } }), t('pv.showEmpty')),
             h('label', { class: 'chk' }, h('input', { type: 'checkbox', checked: ui.context, onchange: (e) => { ui.context = e.target.checked; W.storage.setPref('context', ui.context); renderPreview(); } }), t('pv.context')),
             h('span', { class: 'zoom' },
               iconBtn('minus', t('pv.zoom') + ' −', () => setZoom(ui.zoom - 0.1)),
@@ -200,6 +201,11 @@
     $('#wiki-page').style.zoom = ui.zoom;
     W.storage.setPref('zoom', ui.zoom);
   }
+  function setShowEmpty(on) {
+    ui.showEmpty = !!on; W.storage.setPref('showEmpty', ui.showEmpty);
+    const c = $('#chk-empty'); if (c) c.checked = ui.showEmpty;
+    renderPreview();
+  }
   function toggleDark() {
     const dark = document.documentElement.dataset.theme !== 'dark';
     document.documentElement.dataset.theme = dark ? 'dark' : 'light';
@@ -217,7 +223,7 @@
   function renderPreview() {
     $('#infobox-style').textContent = W.render.css(P.style, '.wiki-page .wbm-infobox');
     const page = $('#wiki-page');
-    const box = W.render.box(P, { resolve: W.assets.resolve, preview: true, rowIds: true });
+    const box = W.render.box(P, { resolve: W.assets.resolve, preview: true, rowIds: true, showEmpty: ui.showEmpty });
     page.className = 'wiki-page skin-' + P.style.skin + ' float-' + P.style.float + (ui.context ? '' : ' bare') + (P.style.theme === 'night' ? ' night' : '');
     page.style.zoom = ui.zoom;
     if (!ui.context) { page.innerHTML = box; return; }
@@ -790,7 +796,23 @@
       np.style = Object.assign({}, P.style);
       closeModal(); replaceProject(np, true); setTab('content');
     };
-    modal(t('new.title'), [h('p', { class: 'hint' }, t('new.pick')), grid, h('p', { class: 'hint' }, t('new.undoHint'))], [
+    const fromArticle = (id, withData) => {
+      closeModal(); replaceProject(W.articles.build(id, withData), true);
+      if (!withData) setShowEmpty(true);
+      setTab('content');
+    };
+    const dateFmt = (() => { try { return new Intl.DateTimeFormat(W.i18n.lang, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(W.articles.SNAPSHOT + 'T12:00:00Z')); } catch (e) { return W.articles.SNAPSHOT; } })();
+    const arts = h('div', { class: 'art-grid' }, W.articles.ARTICLES.map(a => h('div', { class: 'art' + (a.parent ? ' child' : '') },
+      h('div', { class: 'art-head' },
+        h('b', null, t('art.' + a.id)),
+        h('a', { href: a.url, target: '_blank', rel: 'noopener', class: 'icon-btn', title: t('new.openArticle'), 'aria-label': t('new.openArticle') }, icon('link', 14))),
+      h('small', null, t('org.' + a.orgType) + ' · ' + a.years),
+      h('div', { class: 'art-btns' },
+        h('button', { type: 'button', class: 'btn small', onclick: () => fromArticle(a.id, false) }, t('new.structure')),
+        h('button', { type: 'button', class: 'btn small primary', onclick: () => fromArticle(a.id, true) }, t('new.withData'))))));
+    modal(t('new.title'), [h('p', { class: 'hint' }, t('new.pick')), grid,
+      h('h4', { class: 'lib-h' }, t('new.articles')), h('p', { class: 'hint' }, t('new.articlesHint', { date: dateFmt })), arts,
+      h('p', { class: 'hint' }, t('new.undoHint'))], [
       h('button', { type: 'button', class: 'btn', onclick: () => { closeModal(); replaceProject(demoProject(), true); setTab('content'); } }, t('new.example')),
       h('span', { class: 'grow' }),
       h('button', { type: 'button', class: 'btn', onclick: closeModal }, t('new.cancel')),
@@ -921,6 +943,7 @@
     document.documentElement.dataset.theme = dark ? 'dark' : 'light';
     if (prefs.zoom) ui.zoom = prefs.zoom;
     if (prefs.context === false) ui.context = false;
+    if (prefs.showEmpty) ui.showEmpty = true;
     document.title = t('app.name') + ' — Pantheon';
 
     buildShell();

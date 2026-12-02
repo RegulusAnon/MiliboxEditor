@@ -132,7 +132,7 @@
       if (m) {
         const k = typeof m === 'string' ? m : m.p;
         if (put(k, value)) {
-          if (typeof m === 'object' && m.label && (r.label || '').trim()) put(m.label, r.label);
+          if (typeof m === 'object' && m.label && ((r.label || '').trim() || r.lk)) put(m.label, label);
           return;
         }
       }

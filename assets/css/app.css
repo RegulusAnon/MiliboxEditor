@@ -270,6 +270,13 @@ textarea.code { font-family: ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", 
 .tpl { display: flex; flex-direction: column; gap: 4px; text-align: left; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
 .tpl small { color: var(--muted); font-size: 12px; line-height: 1.35; }
 .tpl.active { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 2px var(--accent-soft); }
+.art-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; margin-bottom: 8px; }
+.art { display: flex; flex-direction: column; gap: 4px; padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+.art.child { border-left: 3px solid var(--accent-soft); }
+.art-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.art-head .icon-btn { width: 24px; height: 24px; }
+.art small { color: var(--muted); font-size: 12px; }
+.art-btns { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
 .ex-list { display: flex; flex-direction: column; gap: 8px; }
 .ex-card { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; }
 .ex-card > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }

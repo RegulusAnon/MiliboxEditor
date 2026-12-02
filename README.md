@@ -16,6 +16,7 @@ diretamente no **GitHub Pages**. Funciona offline: dá até para abrir o `index.
 | Área | O que faz |
 |---|---|
 | **Modelos** | Forças armadas nacionais (`{{Infobox national military}}`), Unidade militar (`{{Infobox military unit}}`), Milícia, Paramilitar, Insurgente/guerrilha (`{{Infobox war faction}}`), Fictício e Em branco. Inclui um projeto de exemplo. |
+| **Modelos de artigos reais** | 10 modelos que copiam linhas, rótulos e ordem das infoboxes da Wikipédia em inglês: March 23 Movement (M23), Armed Forces of Ukraine, Islamic Revolutionary Guard Corps, Red Army, Wehrmacht e seus ramos (Heer, Kriegsmarine, Luftwaffe), National Revolutionary Army e Wagner Group. Cada um pode ser criado como **só a estrutura** (campos vazios, ideal para outra organização) ou **com os dados do artigo** (retrato de 2 dez. 2026). |
 | **Conteúdo** | Nome, nome nativo, imagens (URL, envio ou biblioteca; várias por linha, lado a lado), período (início/fim/"até o presente"), dissolução, país, lealdade, ramo, tipo, função, efetivo, estrutura de comando, guarnição, apelido, lema, cores, marcha, mascote, equipamento, batalhas, condecorações, honras de batalha, vários comandantes, cabeçalhos, texto livre e **qualquer campo personalizado**. Reordenar (arrastar ou setas), duplicar, ocultar, remover. |
 | **Marcação wiki** | `[[Link]]`, `'''negrito'''`, `''itálico''`, listas `*`/`#`, `{{flag|BRA}}`, `{{flagicon|FRA}}`, `{{color box|#800000}}`, `{{ubl|…}}`, `{{small|…}}`, `{{start date|…}}`, `<ref>` e `[[File:…]]` do Commons. |
 | **Estilo** | 8 temas (incluindo o padrão militar da Wikipédia e o modo noturno), skin Vector 2022 / clássica, largura, posição no artigo, todas as cores (fundo, borda, título, cabeçalhos, rótulos, dados, links, legendas), fonte, tamanhos, altura de linha, alinhamentos, largura da coluna de rótulos, borda/espaçamento/cantos/sombra e estilo das imagens. |
@@ -50,6 +51,7 @@ diretamente no **GitHub Pages**. Funciona offline: dá até para abrir o `index.
 │       ├── wikitext.js   ← geração de wikitexto
 │       ├── store.js      ← imagens enviadas, desfazer/refazer, salvamento automático
 │       ├── export.js     ← PNG, SVG, HTML, JSON
+│       ├── articles.js   ← modelos baseados em artigos reais da Wikipédia
 │       └── app.js        ← interface
 └── tools/build-pages.py  ← regenera /pt/ /en/ /es/ /fr/ /ru/ e o index.html raiz
 ```
@@ -98,6 +100,10 @@ python3 -m http.server 8000   # depois acesse http://localhost:8000/
   (no mesmo arquivo) e em `LANGS` de `tools/build-pages.py`, e rode `python3 tools/build-pages.py`.
 - **Novos campos padrão:** adicione a chave em `FIELD_KEYS` (`fields.js`) e o rótulo `lbl.<chave>` em cada idioma.
 - **Novos modelos:** acrescente uma função em `PRESETS` (`fields.js`) e os textos `org.*`, `orgdesc.*`, `desc.*`.
+- **Novos modelos baseados em artigos:** acrescente um item em `ARTICLES` (`articles.js`) usando os atalhos
+  `F` (campo), `D` (período), `H` (cabeçalho), `C`/`CL` (comandante), `I` (imagem) e `T` (texto), e o nome em `art.<id>`
+  no `i18n.js`. `lk` troca o rótulo padrão de um campo (ex.: “Batalhas” exibido como “Guerras”) mantendo o mapeamento
+  do wikitexto; `lsfx` acrescenta um sufixo fixo ao rótulo, como “ (1935–1945)”.
 - **Novas bandeiras:** use `addFlag(...)` em `library.js` (código ISO alfa-3, o mesmo aceito por `{{flag|...}}`).
 - **Rodapé:** o texto `Powered by Pantheon Team` está no HTML de cada página (gerado por `tools/build-pages.py`),
   então aparece sempre, mesmo se o JavaScript falhar.
@@ -106,6 +112,14 @@ python3 -m http.server 8000   # depois acesse http://localhost:8000/
 ---
 
 ## Observações
+
+- **Modelos “com os dados do artigo”:** os valores vêm da Wikipédia em inglês (licença CC BY-SA 4.0) e refletem
+  os artigos em 2 de dezembro de 2026 — cargos, efetivos e orçamentos mudam, então confira o artigo antes de usar.
+  Se republicar o conteúdo, mantenha a atribuição à Wikipédia. Os valores ficam em inglês em todas as versões de
+  idioma; os rótulos são traduzidos.
+- **Imagens dos modelos de artigos:** os nomes exatos dos arquivos do Commons não foram copiados, então cada imagem
+  aparece na prévia como “Espaço para imagem” com a legenda original. Envie a imagem ou informe o nome do arquivo do
+  Commons. A exceção é o emblema da Wehrmacht (Balkenkreuz), gerado pela biblioteca.
 
 - **Imagens no wikitexto:** a Wikipédia só aceita arquivos que existam no Wikimedia Commons (ou na própria wiki).
   Preencha o campo “Nome do arquivo na wiki” de cada imagem. Se a URL ficar vazia e houver um nome de arquivo,

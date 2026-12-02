@@ -29,6 +29,8 @@
     'nickname', 'patron', 'motto', 'colors', 'march', 'mascot',
     'equipment', 'battles', 'anniversaries', 'decorations', 'battle_honours',
     'allies', 'opponents', 'designation', 'predecessor', 'successor', 'universe',
+    'spokesperson', 'status_org', 'other_name', 'military_leader', 'founders', 'ruling_body', 'notable_leaders',
+    'political_position', 'exports',
     'age', 'conscription', 'active_personnel', 'reserve', 'deployed',
     'budget', 'percent_gdp', 'domestic_suppliers', 'foreign_suppliers',
     'history', 'ranks', 'notable_commanders', 'website'
@@ -36,13 +38,14 @@
 
   /** Default label keys available for commander rows. */
   const COMMANDER_LABELS = [
-    'commander', 'current_commander', 'ceremonial_chief', 'commander_in_chief',
-    'defence_minister', 'chief_of_staff', 'leader'
+    'commander', 'current_commander', 'ceremonial_chief', 'commander_in_chief', 'supreme_commander_in_chief',
+    'supreme_commander', 'deputy_commander_in_chief', 'defence_minister', 'acting_defence_minister', 'war_minister',
+    'chief_of_staff', 'okw_chief', 'army_cinc', 'inspector_fighters', 'inspector_bombers', 'leader'
   ];
 
   /** Header label keys. */
   const HEADER_KEYS = ['h_commanders', 'h_insignia', 'h_leadership', 'h_personnel',
-    'h_expenditure', 'h_industry', 'h_related', 'h_history'];
+    'h_expenditure', 'h_industry', 'h_related', 'h_history', 'h_aircraft'];
 
   /* ------------------------------------------------------------------ *
    * Row factories

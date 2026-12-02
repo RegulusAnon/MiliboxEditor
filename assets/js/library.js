@@ -322,9 +322,16 @@
       return arm(1.06, '#ffffff') + arm(0.86, '#000000');
     })()) },
     { id: 'PL', svg: doc(100, 100, rect(4, 4, 92, 92, '#DC143C') + rect(8, 8, 42, 42, '#DC143C') + rect(50, 8, 42, 42, '#ffffff') + rect(8, 50, 42, 42, '#ffffff') + rect(50, 50, 42, 42, '#DC143C') + '<rect x="6" y="6" width="88" height="88" fill="none" stroke="#ffffff" stroke-width="4"/>') },
-    { id: 'redstar', svg: starRoundel('#D52B1E', '#ffffff', '#D52B1E') }
+    { id: 'redstar', svg: starRoundel('#D52B1E', '#ffffff', '#D52B1E') },
+    { id: 'balkenkreuz', svg: makeBalkenkreuz() }
   ];
   ROUNDELS.forEach(r => { r.src = toDataUrl(r.svg); });
+  /** Straight-armed Balkenkreuz (black cross with white edges), 1935–1945 German military emblem. */
+  function makeBalkenkreuz() {
+    return doc(100, 100, rect(31, 2, 38, 96, '#ffffff') + rect(2, 31, 96, 38, '#ffffff') +
+      rect(39, 2, 22, 96, '#000000') + rect(2, 39, 96, 22, '#000000') +
+      '<path d="M31,2H69V31H98V69H69V98H31V69H2V31H31Z" fill="none" stroke="#000" stroke-width="1.5"/>');
+  }
   function makeRoundel(o) {
     const cols = [o.c1, o.c2, o.c3, o.c4].slice(0, o.rings || 3);
     return roundelRings(cols, o.charge, o.chargeColor);
@@ -467,6 +474,6 @@
   W.library = {
     toDataUrl, xml, FLAGS, findFlag, flagName, flagFile, flagTemplateArg, flagWikiName, regionName,
     ROUNDELS, CHARGE_KEYS, FLAG_PATTERNS, DIVISIONS, PATCH_SHAPES, AFFILIATIONS, NATO_FUNCTIONS, ECHELONS,
-    makeFlag, makeRoundel, makeShield, makePatch, makeNato
+    makeFlag, makeRoundel, makeShield, makePatch, makeNato, makeBalkenkreuz
   };
 })(window.WBM = window.WBM || {});

@@ -10,17 +10,20 @@
 
   /** Resolve the effective label of a row in the current language. */
   function labelOf(row) {
-    const t = W.i18n.t;
     if (row.label && row.label.trim()) return row.label;
-    if (row.type === 'commander') return t('lbl.' + (row.dl || 'commander'));
-    if (row.key) return t('lbl.' + row.key);
-    return '';
+    return defaultLabelOf(row);
   }
-  /** Default (untranslated-by-user) label, for placeholders. */
+  /**
+   * Default label in the current language. `lk` overrides the label key (e.g. a "battles"
+   * row shown as "Wars"); `lsfx` is a fixed suffix such as " (1935–1945)".
+   */
   function defaultLabelOf(row) {
     const t = W.i18n.t;
-    if (row.type === 'commander') return t('lbl.' + (row.dl || 'commander'));
-    return row.key ? t('lbl.' + row.key) : '';
+    let base = '';
+    if (row.lk) base = t('lbl.' + row.lk);
+    else if (row.type === 'commander') base = t('lbl.' + (row.dl || 'commander'));
+    else if (row.key) base = t('lbl.' + row.key);
+    return base ? base + (row.lsfx || '') : '';
   }
 
   /** "1957–present" style period. */
@@ -117,11 +120,21 @@
           if (label.trim()) h += `<tr${rid(r)}><th colspan="2" class="ib-header">${W.wiki.inline(label, ctx)}</th></tr>`;
           break;
         case 'text':
+          if (!(r.value || '').trim() && opts.preview && opts.showEmpty) h += `<tr${rid(r)}><td colspan="2" class="ib-data ib-full"><span class="ib-placeholder">—</span></td></tr>`;
           if ((r.value || '').trim()) h += `<tr${rid(r)}><td colspan="2" class="ib-data ib-full">${md(r.value)}</td></tr>`;
           break;
         case 'image': {
           const items = (r.items || []).filter(it => imageSrc(it, opts.resolve));
-          if (!items.length) break;
+          if (!items.length) {
+            // Preview only: show where an image is expected
+            const hintText = (r.caption || '').trim() || ((r.items || [])[0] || {}).caption || '';
+            if (opts.preview && (opts.showEmpty || label.trim() || hintText)) {
+              const ph = `<span class="ib-missing">${esc(t('img.slot'))}</span>` + (hintText ? `<div class="ib-caption">${W.wiki.inline(hintText, ctx)}</div>` : '');
+              if (label.trim()) h += `<tr${rid(r)}><th scope="row" class="ib-label">${W.wiki.inline(label, ctx)}</th><td class="ib-data ib-imgdata">${ph}</td></tr>`;
+              else h += `<tr${rid(r)}><td colspan="2" class="ib-image">${ph}</td></tr>`;
+            }
+            break;
+          }
           const labelled = !!label.trim();
           const n = items.length;
           const defW = labelled ? Math.min(+s.imgWidth || 200, 100) : (+s.imgWidth || 200);
@@ -137,7 +150,10 @@
         }
         default: { // field, commander, dates
           const v = rowValue(r);
-          if (!String(v).trim()) break;
+          if (!String(v).trim()) {
+            if (opts.preview && opts.showEmpty && label.trim()) h += `<tr${rid(r)}><th scope="row" class="ib-label">${W.wiki.inline(label, ctx)}</th><td class="ib-data"><span class="ib-placeholder">—</span></td></tr>`;
+            break;
+          }
           if (label.trim()) h += `<tr${rid(r)}><th scope="row" class="ib-label">${W.wiki.inline(label, ctx)}</th><td class="ib-data">${md(v)}</td></tr>`;
           else h += `<tr${rid(r)}><td colspan="2" class="ib-data ib-full">${md(v)}</td></tr>`;
         }

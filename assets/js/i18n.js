@@ -851,6 +851,106 @@
     'demo.patch': 'Нарукавный знак', 'demo.symbol': 'Знак НАТО', 'demo.equipment': '* Многоцелевой вертолёт [[VX-9 «Кестрел»]]\n* [[Автомат AR-21]]'
   };
 
+  /* ===================== Article-based templates (v1.1) ===================== */
+  const X = {
+    en: {
+      'rd.balkenkreuz': 'Balkenkreuz',
+      'new.articles': 'Based on Wikipedia articles', 'new.articlesHint': 'Same rows, labels and order as the real infobox. “With data” fills in the values from English Wikipedia (snapshot of {date}); check the article for later changes.',
+      'new.structure': 'Structure only', 'new.withData': 'With article data', 'new.openArticle': 'Open the article on Wikipedia',
+      'pv.showEmpty': 'Show empty fields', 'img.slot': 'Image slot',
+      'art.m23': 'March 23 Movement', 'art.afu': 'Armed Forces of Ukraine', 'art.irgc': 'Islamic Revolutionary Guard Corps', 'art.red_army': 'Red Army',
+      'art.wehrmacht': 'Wehrmacht', 'art.heer': 'German Army', 'art.kriegsmarine': 'Kriegsmarine', 'art.luftwaffe': 'Luftwaffe',
+      'art.nra': 'National Revolutionary Army', 'art.wagner': 'Wagner Group',
+      'lbl.spokesperson': 'Spokesperson', 'lbl.status_org': 'Status', 'lbl.other_name': 'Other name(s)', 'lbl.military_leader': 'Military leader',
+      'lbl.founders': 'Founders', 'lbl.ruling_body': 'Ruling body', 'lbl.notable_leaders': 'Notable leaders', 'lbl.political_position': 'Political position',
+      'lbl.exports': 'Annual exports', 'lbl.dates_active': 'Dates active', 'lbl.active_regions': 'Active regions', 'lbl.wars': 'Wars',
+      'lbl.emblem': 'Emblem', 'lbl.war_ensign': 'War ensign', 'lbl.flag': 'Flag',
+      'lbl.supreme_commander_in_chief': 'Supreme Commander-in-Chief', 'lbl.supreme_commander': 'Supreme Commander',
+      'lbl.deputy_commander_in_chief': 'Deputy Commander-in-Chief', 'lbl.acting_defence_minister': 'Acting Minister of Defence',
+      'lbl.war_minister': 'Minister of War', 'lbl.okw_chief': 'Commander-in-chief of the Wehrmacht High Command',
+      'lbl.army_cinc': 'Commander-in-chief of the Army', 'lbl.inspector_fighters': 'Inspector of Fighters', 'lbl.inspector_bombers': 'Inspector of Bombers',
+      'lbl.h_aircraft': 'Aircraft flown'
+    },
+    pt: {
+      'rd.balkenkreuz': 'Balkenkreuz',
+      'new.articles': 'Baseados em artigos da Wikipédia', 'new.articlesHint': 'Mesmas linhas, rótulos e ordem da infobox real. “Com dados” preenche os valores a partir da Wikipédia em inglês (retrato de {date}); confira o artigo para mudanças posteriores.',
+      'new.structure': 'Só a estrutura', 'new.withData': 'Com os dados do artigo', 'new.openArticle': 'Abrir o artigo na Wikipédia',
+      'pv.showEmpty': 'Mostrar campos vazios', 'img.slot': 'Espaço para imagem',
+      'art.m23': 'Movimento 23 de Março', 'art.afu': 'Forças Armadas da Ucrânia', 'art.irgc': 'Corpo da Guarda Revolucionária Islâmica', 'art.red_army': 'Exército Vermelho',
+      'art.wehrmacht': 'Wehrmacht', 'art.heer': 'Exército Alemão (Heer)', 'art.kriegsmarine': 'Kriegsmarine', 'art.luftwaffe': 'Luftwaffe',
+      'art.nra': 'Exército Nacional Revolucionário', 'art.wagner': 'Grupo Wagner',
+      'lbl.spokesperson': 'Porta-voz', 'lbl.status_org': 'Situação', 'lbl.other_name': 'Outros nomes', 'lbl.military_leader': 'Líder militar',
+      'lbl.founders': 'Fundadores', 'lbl.ruling_body': 'Órgão dirigente', 'lbl.notable_leaders': 'Líderes notáveis', 'lbl.political_position': 'Posição política',
+      'lbl.exports': 'Exportações anuais', 'lbl.dates_active': 'Período de atividade', 'lbl.active_regions': 'Regiões de atuação', 'lbl.wars': 'Guerras',
+      'lbl.emblem': 'Emblema', 'lbl.war_ensign': 'Bandeira de guerra', 'lbl.flag': 'Bandeira',
+      'lbl.supreme_commander_in_chief': 'Comandante Supremo', 'lbl.supreme_commander': 'Comandante supremo',
+      'lbl.deputy_commander_in_chief': 'Subcomandante-chefe', 'lbl.acting_defence_minister': 'Ministro da Defesa interino',
+      'lbl.war_minister': 'Ministro da Guerra', 'lbl.okw_chief': 'Chefe do Alto-Comando da Wehrmacht',
+      'lbl.army_cinc': 'Comandante-chefe do Exército', 'lbl.inspector_fighters': 'Inspetor da aviação de caça', 'lbl.inspector_bombers': 'Inspetor da aviação de bombardeio',
+      'lbl.h_aircraft': 'Aeronaves utilizadas'
+    },
+    es: {
+      'rd.balkenkreuz': 'Balkenkreuz',
+      'new.articles': 'Basados en artículos de Wikipedia', 'new.articlesHint': 'Mismas filas, etiquetas y orden que la ficha real. «Con datos» rellena los valores desde la Wikipedia en inglés (captura del {date}); consulta el artículo para cambios posteriores.',
+      'new.structure': 'Solo la estructura', 'new.withData': 'Con los datos del artículo', 'new.openArticle': 'Abrir el artículo en Wikipedia',
+      'pv.showEmpty': 'Mostrar campos vacíos', 'img.slot': 'Hueco para imagen',
+      'art.m23': 'Movimiento 23 de Marzo', 'art.afu': 'Fuerzas Armadas de Ucrania', 'art.irgc': 'Cuerpo de la Guardia Revolucionaria Islámica', 'art.red_army': 'Ejército Rojo',
+      'art.wehrmacht': 'Wehrmacht', 'art.heer': 'Ejército alemán (Heer)', 'art.kriegsmarine': 'Kriegsmarine', 'art.luftwaffe': 'Luftwaffe',
+      'art.nra': 'Ejército Nacional Revolucionario', 'art.wagner': 'Grupo Wagner',
+      'lbl.spokesperson': 'Portavoz', 'lbl.status_org': 'Estado', 'lbl.other_name': 'Otros nombres', 'lbl.military_leader': 'Líder militar',
+      'lbl.founders': 'Fundadores', 'lbl.ruling_body': 'Órgano de gobierno', 'lbl.notable_leaders': 'Líderes notables', 'lbl.political_position': 'Posición política',
+      'lbl.exports': 'Exportaciones anuales', 'lbl.dates_active': 'Fechas de actividad', 'lbl.active_regions': 'Regiones de actividad', 'lbl.wars': 'Guerras',
+      'lbl.emblem': 'Emblema', 'lbl.war_ensign': 'Bandera de guerra', 'lbl.flag': 'Bandera',
+      'lbl.supreme_commander_in_chief': 'Comandante en Jefe Supremo', 'lbl.supreme_commander': 'Comandante supremo',
+      'lbl.deputy_commander_in_chief': 'Segundo comandante en jefe', 'lbl.acting_defence_minister': 'Ministro de Defensa interino',
+      'lbl.war_minister': 'Ministro de la Guerra', 'lbl.okw_chief': 'Jefe del Alto Mando de la Wehrmacht',
+      'lbl.army_cinc': 'Comandante en jefe del Ejército', 'lbl.inspector_fighters': 'Inspector de la caza', 'lbl.inspector_bombers': 'Inspector de bombarderos',
+      'lbl.h_aircraft': 'Aeronaves utilizadas'
+    },
+    fr: {
+      'rd.balkenkreuz': 'Balkenkreuz',
+      'new.articles': 'D’après des articles de Wikipédia', 'new.articlesHint': 'Mêmes lignes, libellés et ordre que l’infobox réelle. « Avec données » remplit les valeurs depuis Wikipédia en anglais (instantané du {date}) ; vérifiez l’article pour les changements ultérieurs.',
+      'new.structure': 'Structure seule', 'new.withData': 'Avec les données de l’article', 'new.openArticle': 'Ouvrir l’article sur Wikipédia',
+      'pv.showEmpty': 'Afficher les champs vides', 'img.slot': 'Emplacement d’image',
+      'art.m23': 'Mouvement du 23 mars', 'art.afu': 'Forces armées ukrainiennes', 'art.irgc': 'Corps des Gardiens de la révolution islamique', 'art.red_army': 'Armée rouge',
+      'art.wehrmacht': 'Wehrmacht', 'art.heer': 'Heer (armée de terre allemande)', 'art.kriegsmarine': 'Kriegsmarine', 'art.luftwaffe': 'Luftwaffe',
+      'art.nra': 'Armée nationale révolutionnaire', 'art.wagner': 'Groupe Wagner',
+      'lbl.spokesperson': 'Porte-parole', 'lbl.status_org': 'Statut', 'lbl.other_name': 'Autres noms', 'lbl.military_leader': 'Chef militaire',
+      'lbl.founders': 'Fondateurs', 'lbl.ruling_body': 'Organe dirigeant', 'lbl.notable_leaders': 'Dirigeants notables', 'lbl.political_position': 'Positionnement politique',
+      'lbl.exports': 'Exportations annuelles', 'lbl.dates_active': 'Période d’activité', 'lbl.active_regions': 'Régions d’activité', 'lbl.wars': 'Guerres',
+      'lbl.emblem': 'Emblème', 'lbl.war_ensign': 'Pavillon de guerre', 'lbl.flag': 'Drapeau',
+      'lbl.supreme_commander_in_chief': 'Commandant suprême', 'lbl.supreme_commander': 'Commandant suprême',
+      'lbl.deputy_commander_in_chief': 'Commandant en chef adjoint', 'lbl.acting_defence_minister': 'Ministre de la Défense par intérim',
+      'lbl.war_minister': 'Ministre de la Guerre', 'lbl.okw_chief': 'Chef du Haut Commandement de la Wehrmacht',
+      'lbl.army_cinc': 'Commandant en chef de l’armée de terre', 'lbl.inspector_fighters': 'Inspecteur de la chasse', 'lbl.inspector_bombers': 'Inspecteur des bombardiers',
+      'lbl.h_aircraft': 'Aéronefs utilisés'
+    },
+    ru: {
+      'rd.balkenkreuz': 'Балкенкройц',
+      'new.articles': 'На основе статей Википедии', 'new.articlesHint': 'Те же строки, подписи и порядок, что и в настоящей карточке. «С данными» заполняет значения из английской Википедии (состояние на {date}); последующие изменения проверяйте в статье.',
+      'new.structure': 'Только структура', 'new.withData': 'С данными статьи', 'new.openArticle': 'Открыть статью в Википедии',
+      'pv.showEmpty': 'Показывать пустые поля', 'img.slot': 'Место для изображения',
+      'art.m23': 'Движение 23 марта', 'art.afu': 'Вооружённые силы Украины', 'art.irgc': 'Корпус стражей Исламской революции', 'art.red_army': 'Красная армия',
+      'art.wehrmacht': 'Вермахт', 'art.heer': 'Сухопутные войска вермахта', 'art.kriegsmarine': 'Кригсмарине', 'art.luftwaffe': 'Люфтваффе',
+      'art.nra': 'Национально-революционная армия', 'art.wagner': 'Группа Вагнера',
+      'lbl.spokesperson': 'Пресс-секретарь', 'lbl.status_org': 'Статус', 'lbl.other_name': 'Другие названия', 'lbl.military_leader': 'Военный руководитель',
+      'lbl.founders': 'Основатели', 'lbl.ruling_body': 'Руководящий орган', 'lbl.notable_leaders': 'Известные лидеры', 'lbl.political_position': 'Политическая позиция',
+      'lbl.exports': 'Годовой экспорт', 'lbl.dates_active': 'Годы активности', 'lbl.active_regions': 'Районы деятельности', 'lbl.wars': 'Войны',
+      'lbl.emblem': 'Эмблема', 'lbl.war_ensign': 'Военный флаг', 'lbl.flag': 'Флаг',
+      'lbl.supreme_commander_in_chief': 'Верховный главнокомандующий', 'lbl.supreme_commander': 'Верховный главнокомандующий',
+      'lbl.deputy_commander_in_chief': 'Заместитель главнокомандующего', 'lbl.acting_defence_minister': 'И. о. министра обороны',
+      'lbl.war_minister': 'Военный министр', 'lbl.okw_chief': 'Начальник Верховного командования вермахта',
+      'lbl.army_cinc': 'Главнокомандующий сухопутными войсками', 'lbl.inspector_fighters': 'Инспектор истребительной авиации', 'lbl.inspector_bombers': 'Инспектор бомбардировочной авиации',
+      'lbl.h_aircraft': 'Самолёты'
+    }
+  };
+  Object.keys(X).forEach(l => Object.assign(D[l], X[l]));
+  // "Commander-in-chief" must differ from "Supreme Commander-in-Chief" in every language
+  D.pt['lbl.commander_in_chief'] = 'Comandante-chefe';
+  D.ru['lbl.commander_in_chief'] = 'Главнокомандующий';
+  D.fr['lbl.supreme_commander_in_chief'] = 'Commandant suprême des armées';
+  D.es['lbl.supreme_commander'] = 'Comandante supremo de las Fuerzas Armadas';
+
   /* ------------------------------------------------------------------ */
   const LANGS = [
     { code: 'pt', html: 'pt-BR', name: 'Português (Brasil)' },

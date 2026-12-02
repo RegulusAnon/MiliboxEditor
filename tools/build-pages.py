@@ -22,8 +22,8 @@ LANGS = [
      "Создавайте карточки в стиле Википедии для вооружённых сил, воинских частей, ополчений, военизированных, повстанческих и вымышленных групп.",
      "Для работы приложения нужен JavaScript."),
 ]
-SCRIPTS = ["i18n", "fields", "library", "wikimarkup", "render", "wikitext", "store", "export", "app"]
-VERSION = "1.0.0"
+SCRIPTS = ["i18n", "fields", "library", "wikimarkup", "render", "wikitext", "store", "export", "articles", "app"]
+VERSION = "1.1.0"
 FOOTER = "Powered by Pantheon Team"
 
 def page(code, html_lang, title, desc, noscript):
